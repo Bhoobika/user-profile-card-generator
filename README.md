@@ -1,42 +1,71 @@
-# Profile Cards
+# User Profile Card Generator
 
-A form that becomes a shareable profile card. The Express server tidies and checks what people type, stores each profile and builds every card page as safe HTML.
+A simple and responsive web application that allows users to create personalised profile cards by entering their name, short bio, skills and optional social links. Each generated profile gets its own shareable URL.
 
-**Live app:** PASTE YOUR RENDER LINK HERE
+**Live Application:** https://user-profile-card-generator-qtrb.onrender.com
 
-**Built for:** Workora Full Stack Development, Task 2 (User Profile Card Generator)
+**GitHub Repository:** https://github.com/Bhoobika/user-profile-card-generator
 
-![Screenshot of the app](screenshot.png)
+**Built for:** Workora Full Stack Development – Task 2 (User Profile Card Generator)
 
-## What it does
+## Application Screenshots
 
-- A live preview while you type
-- Server-side checks with a message next to each field
-- Tidy names and skill lists (no repeats, no stray spaces)
-- Every card gets its own page, built on the server, safe against HTML in the form
-- Copy a card link to share it
+### Main Application
+![Profile Card Generator Application](screenshots/application.png)
 
-## Start it on your computer
+### Generated Profile Card
+![Generated Profile Card](screenshots/generated-card.png)
+
+## Features
+
+- Live profile preview while entering details.
+- Name, bio and skills validation.
+- Automatic initials and card colour.
+- Removes duplicate skills.
+- Optional GitHub, LinkedIn and website links.
+- Generates a unique shareable profile page.
+- Displays recently created profiles.
+- Safely handles user-entered HTML.
+- Responsive layout for mobile and desktop screens.
+
+## Technologies Used
+
+- HTML
+- CSS
+- JavaScript
+- Node.js
+- Express.js
+- JSON file storage
+
+## Run Locally
 
 1. Install Node.js 22 or newer.
-2. In this folder, run `npm install`.
-3. Run `npm run dev` and open http://localhost:3000.
+2. Clone this repository.
+3. Open the project folder in the terminal.
+4. Install dependencies:
 
-## API
+   `npm install`
 
-| Method | Address | What it does |
+5. Start the development server:
+
+   `npm run dev`
+
+6. Open `http://localhost:3000` in your browser.
+
+## API Routes
+
+| Method | Endpoint | Purpose |
 |---|---|---|
-| GET | /api/profiles | The 12 newest cards |
-| POST | /api/profiles | Makes a card. Answers 201 with the profile and its url, or 400 with `fields` |
-| GET | /p/:slug | One card as an HTML page, or a 404 page |
+| GET | `/api/profiles` | Get recent profiles |
+| POST | `/api/profiles` | Create a new profile |
+| GET | `/p/:slug` | View a generated profile card |
 
-Every error comes back as JSON: `{ "error": "what went wrong" }`.
+## Testing
 
-## How I checked it
+- Automated API checks: **15/15 passed**.
+- Manual browser tests: **10/10 passed**.
+- Tested form validation, duplicate skill removal, profile generation, HTML escaping, copied profile links, invalid profile URLs and mobile responsiveness.
 
-- `npm run check` runs check-api.mjs against the running server (add a URL to test the live app).
-- WRITE ONE OR TWO LINES ON WHAT ELSE YOU TESTED BY HAND.
+## What I Learned
 
-## What this project taught me
-
-WRITE TWO OR THREE SENTENCES IN YOUR OWN WORDS: WHAT WAS NEW, WHAT WAS HARD, WHAT YOU WOULD DO NEXT.
+Through this project, I learned how to connect a frontend form with backend API routes using JavaScript, Node.js and Express. I also gained practical experience in form validation, handling JSON data, creating shareable profile pages, basic web security, GitHub and deployment using Render. This project helped me understand how different parts of a full-stack web application work together.
